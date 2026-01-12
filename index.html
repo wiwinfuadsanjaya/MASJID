@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Keuangan Masjid</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-dark bg-success mb-4">
+        <div class="container">
+            <span class="navbar-brand mb-0 h1">Manajemen Keuangan Masjid</span>
+            <div id="hijri-display" class="text-white fw-bold"></div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-white"><h5>Input Transaksi</h5></div>
+                    <div class="card-body">
+                        <form id="finance-form">
+                            <div class="mb-3">
+                                <label class="form-label">Keterangan</label>
+                                <input type="text" id="desc" class="form-control" placeholder="Contoh: Infaq Jumat" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Jumlah (Rp)</label>
+                                <input type="number" id="amount" class="form-control" placeholder="0" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Jenis</label>
+                                <select id="type" class="form-select">
+                                    <option value="masuk">Pemasukan</option>
+                                    <option value="keluar">Pengeluaran</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-success w-100">Simpan Transaksi</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Riwayat Transaksi</h5>
+                        <h6 id="total-saldo" class="text-success mb-0">Saldo: Rp 0</h6>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Tanggal (Hijriah)</th>
+                                    <th>Keterangan</th>
+                                    <th>Nominal</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transaction-list">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
